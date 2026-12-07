@@ -12,13 +12,19 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "./",
   },
-  title: "Cortelo — AI systems and software engineering studio",
+  title: "Cortelo — AI Software Company, Custom CRMs & Engineering Studio",
   description:
-    "Cortelo (Cortelo Systems) is an AI systems, custom CRM, and full-stack software engineering studio led by Hunzila Nisar (Hunzila Rajput) & Mahreen Hashir.",
+    "Cortelo (Cortelo Systems) is a software company and AI engineering studio specializing in custom software, enterprise CRMs, autonomous AI agents, and full-stack platforms. Led by Hunzila Nisar (Hunzila Rajput) & Mahreen Hashir.",
   keywords: [
     "Cortelo",
+    "Cortelo software company",
+    "Cortelo tech company",
     "Cortelo Systems",
     "Cortelo AI",
+    "Cortelo Studio",
+    "software company",
+    "AI software company",
+    "custom software development company",
     "Hunzila Nisar",
     "Hunzila Rajput",
     "devhunzila",
@@ -38,16 +44,16 @@ export const metadata: Metadata = {
     icon: "/favicon.svg",
   },
   openGraph: {
-    title: "Cortelo — Systems of Intelligence",
-    description: "AI systems, custom CRMs & full-stack software studio by Hunzila Nisar (Hunzila Rajput) & Mahreen Hashir.",
+    title: "Cortelo — AI Software Company & Engineering Studio",
+    description: "Software company building custom AI systems, enterprise CRMs & full-stack software with 100% IP ownership.",
     url: "https://cortelo.tech",
-    siteName: "Cortelo Studio",
+    siteName: "Cortelo",
     images: [
       {
         url: "/assets/brand/cortelo-og-image.png",
         width: 1200,
         height: 630,
-        alt: "Cortelo Studio Systems of Intelligence",
+        alt: "Cortelo AI Software Company & Engineering Studio",
       },
     ],
     locale: "en_US",
@@ -55,8 +61,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cortelo — AI systems and software engineering studio",
-    description: "AI agents, custom CRMs & full-stack software led by Hunzila Nisar (Hunzila Rajput) & Mahreen Hashir.",
+    title: "Cortelo — AI Software Company & Engineering Studio",
+    description: "Custom software, AI agents, enterprise CRMs & full-stack engineering led by Hunzila Nisar (Hunzila Rajput) & Mahreen Hashir.",
     images: ["/assets/brand/cortelo-og-image.png"],
   },
 };
