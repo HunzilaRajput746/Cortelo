@@ -8,7 +8,7 @@ import { SendBrief } from "@/components/ProjectDrawer";
 export const metadata: Metadata = {
   title: "Contact — Cortelo",
   description:
-    "Contact Cortelo (contact@cortelo.tech) or founders Hunzila Nisar (Hunzila Rajput) and Mahreen Hashir to build custom AI systems, CRMs, or full-stack software.",
+    "Contact Cortelo (hunzila@cortelo.tech) or founders Hunzila Nisar (Hunzila Rajput) and Mahreen Hashir to build custom AI systems, CRMs, or full-stack software.",
   alternates: { canonical: "/contact" },
 };
 
