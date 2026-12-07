@@ -2,7 +2,7 @@
 
 ## 1. Reporting a Vulnerability
 If you discover a security vulnerability in Cortelo infrastructure or client-facing platforms, please disclose it responsibly:
-- **Email**: `security@cortelo.tech`
+- **Email**: `hunzila@cortelo.tech`
 - **PGP**: Available upon request
 - **Canonical security.txt**: `https://cortelo.tech/.well-known/security.txt`
 

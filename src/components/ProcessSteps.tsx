@@ -60,7 +60,7 @@ export default function ProcessSteps() {
       {/* Desktop: pinned chapters */}
       <div ref={track} className="hidden lg:block h-[260vh]">
         <div className="sticky top-0 flex h-screen items-center">
-          <div className="wrap grid grid-cols-[1fr_1.15fr] gap-16 items-center">
+          <div className="wrap grid grid-cols-[1fr_1.04fr] gap-14 items-center">
             <div>
               <p className="eyebrow mb-6">Process</p>
               <h2 id="process-h" className="h2 mb-12">
@@ -93,16 +93,16 @@ export default function ProcessSteps() {
               </button>
             </div>
 
-            <div className="relative aspect-[4/5] max-h-[78vh] overflow-hidden rounded-[var(--radius-l)] border border-[var(--line)] bg-[var(--surface)]">
+            <div className="relative aspect-[4/5] max-h-[72vh] overflow-hidden rounded-[var(--radius-l)] border border-[var(--line)] bg-[var(--surface)]">
               {STEPS.map((s, i) => (
                 <div key={s.num} className={`absolute inset-0 transition-opacity duration-700 ${i === active ? "opacity-100" : "opacity-0"}`}>
                   {/* client slot: process film per step, see src/lib/media.ts */}
                   <VideoGround slot={s.slot} className="absolute inset-0" />
                 </div>
               ))}
-              <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(7,9,10,0.85)_0%,transparent_45%)]" />
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-7">
-                <span className="text-[64px] font-medium leading-none tracking-[-0.05em] text-[var(--text)]">{STEPS[active].num}</span>
+              <div className="absolute inset-0 bg-[linear-gradient(0deg,var(--overlay-strong)_0%,transparent_45%)]" />
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6">
+                <span className="text-[58px] font-medium leading-none tracking-[-0.05em] text-[var(--text)]">{STEPS[active].num}</span>
                 <span className="font-mono text-[12px] text-[var(--text-muted)]">{STEPS[active].when}</span>
               </div>
             </div>

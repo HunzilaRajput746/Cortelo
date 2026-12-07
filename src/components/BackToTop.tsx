@@ -24,7 +24,7 @@ export default function BackToTop() {
     <button
       onClick={scrollToTop}
       aria-label="Back to top"
-      className="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-[#0D0D0D]/90 border border-white/10 text-white/80 hover:bg-[#FF4533] hover:text-white hover:border-[#FF4533] transition-all shadow-lg backdrop-blur-md cursor-pointer animate-in fade-in"
+      className="fixed bottom-5 right-5 z-40 p-2.5 rounded-full bg-[var(--glass)] border border-[var(--line-strong)] text-[var(--text-muted)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] hover:border-[var(--accent)] transition-all shadow-lg backdrop-blur-md cursor-pointer animate-in fade-in"
     >
       <ArrowUp className="w-4 h-4 stroke-[2.5]" />
     </button>

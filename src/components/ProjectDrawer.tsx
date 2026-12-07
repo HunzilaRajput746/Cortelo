@@ -404,14 +404,14 @@ export default function ProjectDrawer({ isOpen, onClose, initialScope = "" }: Pr
 
   return (
     <div className="fixed inset-0 z-[70] flex justify-end">
-      <div onClick={onClose} className="enter-fade absolute inset-0 bg-black/70 backdrop-blur-sm" aria-hidden="true" />
+      <div onClick={onClose} className="enter-fade absolute inset-0 bg-[var(--backdrop)] backdrop-blur-sm" aria-hidden="true" />
       <aside
         ref={panel}
         tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-labelledby="drawer-title"
-        className="drawer-in relative z-10 flex h-full w-full max-w-[560px] flex-col overflow-y-auto border-l border-[var(--line)] bg-[var(--surface)] outline-none"
+        className="drawer-in relative z-10 flex h-full w-full max-w-[532px] flex-col overflow-y-auto border-l border-[var(--line)] bg-[var(--surface)] outline-none"
       >
         <div className="flex items-center justify-between border-b border-[var(--line)] px-6 py-5 sm:px-8">
           <h2 id="drawer-title" className="text-[18px] font-medium">
@@ -420,7 +420,7 @@ export default function ProjectDrawer({ isOpen, onClose, initialScope = "" }: Pr
           <button
             onClick={onClose}
             aria-label="Close"
-            className="flex h-11 w-11 items-center justify-center rounded-full text-[var(--text-muted)] transition-colors hover:bg-white/5 hover:text-[var(--text)]"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-[var(--text-muted)] transition-colors hover:bg-[var(--ghost-bg)] hover:text-[var(--text)]"
           >
             <X className="h-5 w-5" />
           </button>

@@ -71,10 +71,10 @@ export default async function MemberPage({ params }: { params: Promise<{ id: str
 
           <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
             <div className={isFounder ? "founder-frame" : ""}>
-              <div className={`media relative aspect-[4/5] overflow-hidden rounded-[var(--radius-l)] bg-[#05080a] ${isFounder ? "founder-inner" : "border border-[var(--line)]"}`}>
+              <div className={`media relative aspect-[4/5] overflow-hidden rounded-[var(--radius-l)] bg-[var(--surface2)] ${isFounder ? "founder-inner" : "border border-[var(--line)]"}`}>
                 <Image src={m.avatar} alt={`${m.name}, ${m.role}`} fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover object-top" />
-                <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(7,9,10,0.6)_0%,transparent_40%)]" />
-                <span className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full border border-[rgba(95,212,192,0.45)] bg-[rgba(7,9,10,0.6)] px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent)] backdrop-blur-md">
+                <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(7,9,10,0.5)_0%,transparent_40%)]" />
+                <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-[var(--card-hover-border)] bg-[var(--glass)] px-3 py-1 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--accent)] backdrop-blur-md">
                   {isFounder && <span className="live-dot" />} {m.badge}
                 </span>
               </div>

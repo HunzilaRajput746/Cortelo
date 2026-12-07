@@ -10,26 +10,26 @@ export default function FinalCTA() {
   const { openDrawer } = useAgencyShell();
 
   return (
-    <section aria-labelledby="cta-h" className="py-14 md:py-20">
+    <section aria-labelledby="cta-h" className="py-12 md:py-18">
       <div className="wrap">
-        <div className="relative isolate overflow-hidden rounded-[var(--radius-l)] border border-[var(--line)] px-6 py-14 md:px-12 md:py-20">
+        <div className="relative isolate overflow-hidden rounded-[var(--radius-l)] border border-[var(--line)] px-6 py-12 md:px-11 md:py-18">
           {/* client slot: /assets/videos/cortelo/closing.mp4 */}
-          <VideoGround slot="closing" className="absolute inset-0 -z-20" opacity={0.55} />
-          <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(7,9,10,0.35)_0%,rgba(7,9,10,0.9)_75%)]" />
+          <VideoGround slot="closing" className="absolute inset-0 -z-20" opacity={0.45} />
+          <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,var(--overlay-soft)_0%,var(--overlay-strong)_75%)]" />
 
-          <div className="mx-auto max-w-[800px] text-center">
-            <p className="eyebrow mb-5 justify-center">Next step</p>
-            <h2 id="cta-h" className="display text-[26px] sm:text-[38px] lg:text-[48px]">
+          <div className="mx-auto max-w-[760px] text-center">
+            <p className="eyebrow mb-4 justify-center">Next step</p>
+            <h2 id="cta-h" className="display text-[24px] sm:text-[36px] lg:text-[45px]">
               Tell us what you want <span className="serif-accent text-[var(--accent)]">running</span> by next quarter.
             </h2>
-            <p className="lede mx-auto mt-5 max-w-[500px]">
+            <p className="lede mx-auto mt-4 max-w-[475px]">
               A 15-minute call with a founder. You leave with a scope, a stack and a price, whether you hire us or not.
             </p>
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
-              <button onClick={() => openDrawer("15-Min Discovery Call")} className="btn btn-primary !min-h-[44px] w-full !px-6 text-[13.5px] sm:w-auto">
+            <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-3.5">
+              <button onClick={() => openDrawer("15-Min Discovery Call")} className="btn btn-primary !min-h-[42px] w-full !px-5 text-[13px] sm:w-auto">
                 Book a 15-minute call <ArrowRight className="h-4 w-4" />
               </button>
-              <a href={`mailto:${FOUNDER_DATA.agencyEmail}`} className="btn btn-ghost !min-h-[44px] w-full !px-6 text-[13.5px] sm:w-auto">
+              <a href={`mailto:${FOUNDER_DATA.agencyEmail}`} className="btn btn-ghost !min-h-[42px] w-full !px-5 text-[13px] sm:w-auto">
                 {FOUNDER_DATA.agencyEmail}
               </a>
             </div>

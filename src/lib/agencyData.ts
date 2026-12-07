@@ -77,8 +77,8 @@ export const FOUNDER_DATA = {
   companyLinkedinUrl: "https://www.linkedin.com/company/cortelo",
   phone: "Available upon inquiry",
   email: "hunzila@cortelo.tech",
-  agencyEmail: "contact@cortelo.tech",
-  infoEmail: "info@cortelo.tech",
+  agencyEmail: "hunzila@cortelo.tech",
+  infoEmail: "hunzila@cortelo.tech",
   location: "Lodhran, Punjab, Pakistan (Global Remote Delivery)",
   education: "BSc in Artificial Intelligence — The Islamia University of Bahawalpur (A+ Grade FYP)",
   distinctions: [

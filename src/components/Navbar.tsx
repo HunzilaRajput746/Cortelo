@@ -49,11 +49,11 @@ export default function Navbar({ onOpenDrawer }: NavbarProps) {
       <div
         className={`transition-[background-color,border-color,backdrop-filter] duration-500 border-b ${
           scrolled || open
-            ? "bg-[rgba(7,9,10,0.78)] backdrop-blur-xl border-[var(--line)]"
+            ? "bg-[var(--glass)] backdrop-blur-xl border-[var(--line)]"
             : "bg-transparent border-transparent"
         }`}
       >
-        <div className="wrap flex h-[62px] items-center justify-between gap-6">
+        <div className="wrap flex h-[58px] items-center justify-between gap-6">
           <Link href="/" aria-label="Cortelo home" className="flex items-center">
             <BrandLogo className="h-6 w-6" />
           </Link>
@@ -74,7 +74,7 @@ export default function Navbar({ onOpenDrawer }: NavbarProps) {
           </nav>
 
           <div className="flex items-center gap-3">
-            <button onClick={onOpenDrawer} className="btn btn-primary hidden sm:inline-flex !min-h-[38px] !px-4 text-[13px]">
+            <button onClick={onOpenDrawer} className="btn btn-primary hidden sm:inline-flex !min-h-[36px] !px-4 text-[12.5px]">
               Book a call
             </button>
             <button

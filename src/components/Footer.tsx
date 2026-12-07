@@ -31,6 +31,7 @@ const COLUMNS = [
 ];
 
 const SOCIAL = [
+  { label: "Free AI Tools", href: "https://tools.cortelo.tech" },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/cortelo" },
   { label: "GitHub", href: FOUNDER_DATA.githubUrl },
   { label: "Founder", href: FOUNDER_DATA.linkedinUrl },
@@ -84,7 +85,7 @@ export default function Footer() {
           </nav>
         </div>
 
-        <p aria-hidden="true" className="mt-20 select-none text-[22vw] lg:text-[240px] font-medium leading-[0.8] tracking-[-0.06em] text-[rgba(238,242,240,0.05)]">
+        <p aria-hidden="true" className="mt-16 select-none text-[20vw] lg:text-[224px] font-medium leading-[0.8] tracking-[-0.06em] text-[var(--watermark)]">
           Cortelo
         </p>
 

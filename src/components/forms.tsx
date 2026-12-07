@@ -6,7 +6,7 @@ import { AGENCY_SERVICES } from "@/lib/agencyData";
 export const SERVICE_OPTIONS = [...AGENCY_SERVICES.map((s) => s.title), "Something else"];
 
 const base =
-  "w-full rounded-[var(--radius-s)] border bg-[var(--surface2)] px-4 text-[15px] text-[var(--text)] outline-none transition-colors placeholder:text-[var(--text-faint)] focus:border-[var(--accent)]";
+  "w-full rounded-[var(--radius-s)] border bg-[var(--surface2)] px-3.5 text-[14px] text-[var(--text)] outline-none transition-colors placeholder:text-[var(--text-faint)] focus:border-[var(--accent)]";
 
 interface FieldProps {
   label: string;
@@ -26,7 +26,7 @@ export function Field({ label, name, error, optional, children }: FieldProps) {
       </span>
       <span className="mt-2 block">{children}</span>
       {error && (
-        <span id={`${name}-error`} role="alert" className="mt-1.5 block text-[13px] text-[#ff8a7a]">
+        <span id={`${name}-error`} role="alert" className="mt-1.5 block text-[12.5px] text-[var(--error)]">
           {error}
         </span>
       )}
@@ -41,7 +41,7 @@ export function Input({ invalid, className = "", ...p }: InputProps) {
       id={p.name}
       aria-invalid={invalid || undefined}
       aria-describedby={invalid ? `${p.name}-error` : undefined}
-      className={`${base} h-12 ${invalid ? "border-[#ff8a7a]" : "border-[var(--line-strong)]"} ${className}`}
+      className={`${base} h-11 ${invalid ? "border-[var(--error)]" : "border-[var(--line-strong)]"} ${className}`}
       {...p}
     />
   );
@@ -54,7 +54,7 @@ export function Textarea({ invalid, className = "", ...p }: TextareaProps) {
       id={p.name}
       aria-invalid={invalid || undefined}
       aria-describedby={invalid ? `${p.name}-error` : undefined}
-      className={`${base} py-3 leading-relaxed ${invalid ? "border-[#ff8a7a]" : "border-[var(--line-strong)]"} ${className}`}
+      className={`${base} py-2.5 leading-relaxed ${invalid ? "border-[var(--error)]" : "border-[var(--line-strong)]"} ${className}`}
       {...p}
     />
   );
@@ -63,7 +63,7 @@ export function Textarea({ invalid, className = "", ...p }: TextareaProps) {
 type SelectProps = React.SelectHTMLAttributes<HTMLSelectElement> & { name: string; options: string[]; placeholder?: string };
 export function Select({ options, placeholder, className = "", ...p }: SelectProps) {
   return (
-    <select id={p.name} className={`${base} h-12 border-[var(--line-strong)] ${className}`} {...p}>
+    <select id={p.name} className={`${base} h-11 border-[var(--line-strong)] ${className}`} {...p}>
       {placeholder && <option value="">{placeholder}</option>}
       {options.map((o) => (
         <option key={o} value={o}>

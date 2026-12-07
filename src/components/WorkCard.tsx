@@ -11,7 +11,7 @@ export default function WorkCard({ p, wide = false }: { p: ProjectItem; wide?: b
       href={`/work/${p.id}`}
       className={`card card-link group overflow-hidden text-left ${wide ? "md:col-span-2 md:grid md:grid-cols-[1.35fr_1fr]" : "flex flex-col"}`}
     >
-      <div className={`media relative bg-[var(--surface2)] ${wide ? "aspect-[16/10] md:aspect-auto md:min-h-[440px]" : "aspect-[16/10]"}`}>
+      <div className={`media relative bg-[var(--surface2)] ${wide ? "aspect-[16/10] md:aspect-auto md:min-h-[410px]" : "aspect-[16/10]"}`}>
         <Image
           src={p.previewImage}
           alt={p.title}

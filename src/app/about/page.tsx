@@ -45,11 +45,11 @@ export default function AboutPage() {
   return (
     <div className="relative z-10">
       <section className="relative isolate overflow-hidden pt-28 pb-14">
-        <VideoGround slot="statement" className="absolute inset-0 -z-20" opacity={0.3} lazy={false} />
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(7,9,10,0.5)_0%,var(--bg)_100%)]" />
+        <VideoGround slot="statement" className="absolute inset-0 -z-20" opacity={0.22} lazy={false} />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,var(--overlay-mid)_0%,var(--bg)_100%)]" />
         <div className="wrap" data-enter>
-          <p className="eyebrow mb-5">About</p>
-          <h1 className="display max-w-[980px] text-[28px] sm:text-[38px] lg:text-[48px]">
+          <p className="eyebrow mb-4">About</p>
+          <h1 className="display max-w-[930px] text-[26px] sm:text-[36px] lg:text-[45px]">
             A studio that builds AI <span className="serif-accent text-[var(--accent)]">you own.</span>
           </h1>
           <p className="lede mt-4 max-w-[620px]">

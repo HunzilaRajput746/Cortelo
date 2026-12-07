@@ -9,6 +9,7 @@ import ProjectDrawer from "./ProjectDrawer";
 import AmbientVideoBackground from "./AmbientVideoBackground";
 import FounderSpotlightModal from "./FounderSpotlightModal";
 import ProjectDetailModal from "./ProjectDetailModal";
+import ThemeToggle from "./ThemeToggle";
 import { ProjectItem } from "@/lib/agencyData";
 
 interface ShellContextType {
@@ -93,6 +94,7 @@ export default function ClientShell({ children }: { children: React.ReactNode })
 
       {/* 6. Footer */}
       <Footer />
+      <ThemeToggle />
       <BackToTop />
       <CookieNotice />
     </ShellContext.Provider>

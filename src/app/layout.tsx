@@ -67,7 +67,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`dark scroll-smooth ${geist.variable} ${geistMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`scroll-smooth ${geist.variable} ${geistMono.variable}`}>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{if(localStorage.getItem('cortelo-theme')==='dark'){document.documentElement.classList.add('dark');}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className="antialiased bg-[var(--bg)] text-[var(--text)]">
         <a href="#main" className="skip-link">Skip to content</a>
         <ClientShell><JsonLd />{children}</ClientShell>

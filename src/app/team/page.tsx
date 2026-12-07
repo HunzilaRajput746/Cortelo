@@ -23,11 +23,11 @@ export default function TeamPage() {
       {/* Hero */}
       <section className="relative isolate overflow-hidden pt-28 pb-12">
         {/* client slot: /assets/videos/cortelo/founders.mp4 */}
-        <VideoGround slot="founders" className="absolute inset-0 -z-20" opacity={0.3} lazy={false} />
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(7,9,10,0.5)_0%,var(--bg)_100%)]" />
+        <VideoGround slot="founders" className="absolute inset-0 -z-20" opacity={0.22} lazy={false} />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,var(--overlay-mid)_0%,var(--bg)_100%)]" />
         <div className="wrap" data-enter>
-          <p className="eyebrow mb-5">The team</p>
-          <h1 className="display max-w-[900px] text-[28px] sm:text-[38px] lg:text-[48px]">
+          <p className="eyebrow mb-4">The team</p>
+          <h1 className="display max-w-[855px] text-[26px] sm:text-[36px] lg:text-[45px]">
             The people who build <span className="serif-accent text-[var(--accent)]">Cortelo</span> systems.
           </h1>
           <p className="lede mt-4 max-w-[560px]">

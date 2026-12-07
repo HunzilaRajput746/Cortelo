@@ -4,10 +4,58 @@
 
 /* ------------------------------------------------------------------
    Cortelo design tokens
-   Ink ground, bone text, one teal accent taken from the rim light
-   in the founders' portraits. One radius scale, one button pair.
+   Default Light Mode (crisp studio paper ground, ink text, deep teal
+   accent), with `.dark` restoring the obsidian palette.
+   Includes ~5% tighter layout/type scale across components.
 ------------------------------------------------------------------- */
 :root {
+  --bg: #f6f8f7;
+  --surface: #ffffff;
+  --surface2: #edf2f0;
+  --surface3: #e1e9e6;
+  --text: #0d1514;
+  --text-muted: rgba(13, 21, 20, 0.72);
+  --text-faint: rgba(13, 21, 20, 0.52);
+  --line: rgba(13, 21, 20, 0.11);
+  --line-strong: rgba(13, 21, 20, 0.2);
+  --accent: #0e8a77;
+  --accent-hover: #0a7060;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(14, 138, 119, 0.11);
+  --radius-s: 9px;
+  --radius-m: 15px;
+  --radius-l: 22px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-sans: var(--font-geist), "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), "SFMono-Regular", Consolas, monospace;
+  --font-serif: "Instrument Serif", Georgia, serif;
+
+  --border: var(--line);
+  --border-hover: rgba(14, 138, 119, 0.48);
+  --flame: var(--accent);
+  --flame-hover: var(--accent-hover);
+  --mint: var(--accent);
+  --emerald: var(--accent);
+  --glass: rgba(255, 255, 255, 0.84);
+  --ghost-bg: rgba(13, 21, 20, 0.04);
+  --ghost-hover: rgba(13, 21, 20, 0.09);
+  --btn-hover-border: rgba(13, 21, 20, 0.34);
+  --card-top: rgba(255, 255, 255, 0.92);
+  --card-bottom: rgba(237, 242, 240, 0.65);
+  --card-hover-border: rgba(14, 138, 119, 0.45);
+  --glow-color: rgba(14, 138, 119, 0.09);
+  --overlay-strong: rgba(246, 248, 247, 0.95);
+  --overlay-mid: rgba(246, 248, 247, 0.78);
+  --overlay-soft: rgba(246, 248, 247, 0.42);
+  --statement-unlit: rgba(13, 21, 20, 0.17);
+  --watermark: rgba(13, 21, 20, 0.055);
+  --selection-bg: rgba(14, 138, 119, 0.22);
+  --selection-fg: #0d1514;
+  --error: #c83a2b;
+  --backdrop: rgba(13, 21, 20, 0.42);
+}
+
+html.dark {
   --bg: #07090a;
   --surface: #0d1112;
   --surface2: #131819;
@@ -21,25 +69,30 @@
   --accent-hover: #86e3d3;
   --accent-ink: #03110e;
   --accent-soft: rgba(95, 212, 192, 0.12);
-  --radius-s: 10px;
-  --radius-m: 16px;
-  --radius-l: 24px;
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --font-sans: var(--font-geist), "Inter", "Segoe UI", system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), "SFMono-Regular", Consolas, monospace;
-  --font-serif: "Instrument Serif", Georgia, serif;
 
-  /* legacy names kept so older pages follow the new palette */
   --border: var(--line);
   --border-hover: rgba(95, 212, 192, 0.5);
-  --flame: var(--accent);
-  --flame-hover: var(--accent-hover);
-  --mint: var(--accent);
-  --emerald: var(--accent);
   --glass: rgba(13, 17, 18, 0.82);
+  --ghost-bg: rgba(238, 242, 240, 0.04);
+  --ghost-hover: rgba(238, 242, 240, 0.09);
+  --btn-hover-border: rgba(238, 242, 240, 0.4);
+  --card-top: rgba(238, 242, 240, 0.035);
+  --card-bottom: rgba(238, 242, 240, 0.01);
+  --card-hover-border: rgba(95, 212, 192, 0.42);
+  --glow-color: rgba(95, 212, 192, 0.1);
+  --overlay-strong: rgba(7, 9, 10, 0.94);
+  --overlay-mid: rgba(7, 9, 10, 0.62);
+  --overlay-soft: rgba(7, 9, 10, 0.22);
+  --statement-unlit: rgba(238, 242, 240, 0.16);
+  --watermark: rgba(238, 242, 240, 0.05);
+  --selection-bg: rgba(95, 212, 192, 0.3);
+  --selection-fg: #ffffff;
+  --error: #ff8a7a;
+  --backdrop: rgba(0, 0, 0, 0.72);
 }
 
 html {
+  font-size: 95%;
   background-color: var(--bg);
 }
 
@@ -50,25 +103,26 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  transition: background-color 220ms ease, color 220ms ease;
 }
 
 ::selection {
-  background: rgba(95, 212, 192, 0.3);
-  color: #fff;
+  background: var(--selection-bg);
+  color: var(--selection-fg);
 }
 
 /* ------------------------------------------------------------------
-   Layout primitives
+   Layout primitives (~5% tighter proportions)
 ------------------------------------------------------------------- */
 .wrap {
   width: 100%;
-  max-width: 1320px;
+  max-width: 1254px;
   margin-inline: auto;
-  padding-inline: 24px;
+  padding-inline: 22px;
 }
 
 @media (min-width: 768px) {
-  .wrap { padding-inline: 40px; }
+  .wrap { padding-inline: 38px; }
 }
 
 .eyebrow {
@@ -100,7 +154,7 @@ body {
   font-weight: 500;
   letter-spacing: -0.035em;
   line-height: 1.08;
-  font-size: clamp(22px, 2.6vw, 36px);
+  font-size: clamp(21px, 2.45vw, 34px);
   color: var(--text);
 }
 
@@ -111,7 +165,7 @@ body {
 
 .lede {
   color: var(--text-muted);
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.55;
 }
 
@@ -131,11 +185,11 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-height: 48px;
-  padding: 0 22px;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 20px;
   border-radius: var(--radius-s);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 500;
   letter-spacing: -0.01em;
   cursor: pointer;
@@ -187,7 +241,7 @@ body {
 .btn-ghost,
 .btn-secondary,
 .btn-conversion-secondary {
-  background-color: rgba(238, 242, 240, 0.04);
+  background-color: var(--ghost-bg);
   color: var(--text);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-s);
@@ -199,8 +253,8 @@ body {
 .btn-ghost:hover,
 .btn-secondary:hover,
 .btn-conversion-secondary:hover {
-  background-color: rgba(238, 242, 240, 0.09);
-  border-color: rgba(238, 242, 240, 0.4);
+  background-color: var(--ghost-hover);
+  border-color: var(--btn-hover-border);
   transform: translateY(-2px);
 }
 
@@ -250,7 +304,7 @@ a { transition: color 220ms ease, opacity 220ms ease; }
   position: relative;
   border: 1px solid var(--line);
   border-radius: var(--radius-l);
-  background: linear-gradient(180deg, rgba(238, 242, 240, 0.035), rgba(238, 242, 240, 0.01));
+  background: linear-gradient(180deg, var(--card-top), var(--card-bottom));
   transition: transform 320ms var(--ease), border-color 320ms ease, background-color 320ms ease;
 }
 
@@ -258,7 +312,7 @@ a { transition: color 220ms ease, opacity 220ms ease; }
 
 .card-link:hover {
   transform: translateY(-2px);
-  border-color: rgba(95, 212, 192, 0.42);
+  border-color: var(--card-hover-border);
 }
 
 /* a soft light follows the pointer across a card (set by --mx/--my) */
@@ -269,7 +323,7 @@ a { transition: color 220ms ease, opacity 220ms ease; }
   border-radius: inherit;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(95, 212, 192, 0.1), transparent 60%);
+  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), var(--glow-color), transparent 60%);
   transition: opacity 320ms ease;
 }
 
@@ -401,7 +455,7 @@ a { transition: color 220ms ease, opacity 220ms ease; }
   position: relative;
   border-radius: var(--radius-l);
   padding: 1px;
-  background: conic-gradient(from var(--spin), rgba(95, 212, 192, 0) 0deg, rgba(95, 212, 192, 0.85) 60deg, rgba(95, 212, 192, 0) 140deg, rgba(238, 242, 240, 0.12) 220deg, rgba(95, 212, 192, 0) 360deg);
+  background: conic-gradient(from var(--spin), transparent 0deg, var(--accent) 60deg, transparent 140deg, var(--line) 220deg, transparent 360deg);
   animation: spin-angle 6s linear infinite;
 }
 

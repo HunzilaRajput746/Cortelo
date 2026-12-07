@@ -19,22 +19,22 @@ export default function CookieNotice() {
   if (accepted) return null;
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 max-w-sm p-5 rounded-3xl bg-[#0D0D0D]/95 border border-white/10 backdrop-blur-xl shadow-2xl text-xs space-y-3 animate-in slide-in-from-bottom-3">
-      <div className="flex items-center justify-between text-[#FCFCFA] font-bold">
+    <div className="fixed bottom-5 right-5 z-50 max-w-xs p-4 rounded-2xl bg-[var(--surface)] border border-[var(--line-strong)] backdrop-blur-xl shadow-2xl text-xs space-y-2.5 animate-in slide-in-from-bottom-3">
+      <div className="flex items-center justify-between text-[var(--text)] font-bold">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-[#FF4533]" />
+          <ShieldCheck className="w-4 h-4 text-[var(--accent)]" />
           <span>Zero-Telemetry Privacy</span>
         </div>
-        <button onClick={handleAccept} className="text-white/40 hover:text-white cursor-pointer">
+        <button onClick={handleAccept} className="text-[var(--text-faint)] hover:text-[var(--text)] cursor-pointer">
           <X className="w-4 h-4" />
         </button>
       </div>
-      <p className="text-white/60 font-light leading-relaxed">
+      <p className="text-[var(--text-muted)] font-light leading-relaxed">
         We respect your sovereignty. We do not use third-party tracking cookies or sell visitor telemetry.
       </p>
       <button
         onClick={handleAccept}
-        className="btn-conversion-primary w-full py-2.5 rounded-full bg-[#FF4533] hover:bg-[#FF220E] text-white font-bold uppercase tracking-wider text-[11px] transition-all cursor-pointer shadow-[0_0_15px_rgba(255,69,51,0.3)]"
+        className="btn-conversion-primary w-full py-2 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] font-bold uppercase tracking-wider text-[11px] transition-all cursor-pointer"
       >
         Acknowledge
       </button>

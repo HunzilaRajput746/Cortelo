@@ -35,21 +35,21 @@ export default function StatementCard() {
   }, []);
 
   return (
-    <section aria-labelledby="statement-h" className="relative isolate overflow-hidden py-28 md:py-40">
+    <section aria-labelledby="statement-h" className="relative isolate overflow-hidden py-24 md:py-36">
       {/* client slot: /assets/videos/cortelo/statement.mp4 */}
-      <VideoGround slot="statement" className="absolute inset-0 -z-20" opacity={0.35} />
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,var(--bg)_0%,rgba(7,9,10,0.7)_30%,rgba(7,9,10,0.7)_70%,var(--bg)_100%)]" />
+      <VideoGround slot="statement" className="absolute inset-0 -z-20" opacity={0.28} />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,var(--bg)_0%,var(--overlay-mid)_30%,var(--overlay-mid)_70%,var(--bg)_100%)]" />
 
       <div className="wrap">
-        <h2 id="statement-h" className="eyebrow mb-10">
+        <h2 id="statement-h" className="eyebrow mb-9">
           How the studio works
         </h2>
-        <p ref={ref} className="max-w-[1100px] text-[26px] sm:text-[38px] lg:text-[50px] font-medium leading-[1.1] tracking-[-0.035em]">
+        <p ref={ref} className="max-w-[1045px] text-[24px] sm:text-[36px] lg:text-[47px] font-medium leading-[1.1] tracking-[-0.035em]">
           {WORDS.map((w, i) => (
             <span
               key={i}
               className="transition-colors duration-500"
-              style={{ color: i < lit ? "var(--text)" : "rgba(238,242,240,0.16)" }}
+              style={{ color: i < lit ? "var(--text)" : "var(--statement-unlit)" }}
             >
               {w}{" "}
             </span>

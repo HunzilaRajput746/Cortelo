@@ -1,5 +1,5 @@
 export async function GET() {
-  const securityTxt = `Contact: mailto:security@cortelo.tech
+  const securityTxt = `Contact: mailto:hunzila@cortelo.tech
 Expires: 2027-12-31T23:59:59.000Z
 Preferred-Languages: en
 Canonical: https://cortelo.tech/.well-known/security.txt

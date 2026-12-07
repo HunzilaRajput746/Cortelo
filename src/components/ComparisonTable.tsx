@@ -59,11 +59,11 @@ export default function ComparisonTable() {
           {comparisons.map((row) => (
             <div
               key={row.other}
-              className="group grid grid-cols-1 border-b border-[var(--line)] last:border-b-0 transition-colors duration-300 hover:bg-[rgba(95,212,192,0.04)] md:grid-cols-2"
+              className="group grid grid-cols-1 border-b border-[var(--line)] last:border-b-0 transition-colors duration-300 hover:bg-[var(--accent-soft)] md:grid-cols-2"
             >
-              <div className="flex gap-3 px-6 pt-6 md:px-8 md:py-6 text-[15px] text-[var(--text-faint)]">
+              <div className="flex gap-3 px-6 pt-6 md:px-8 md:py-6 text-[14.5px] text-[var(--text-faint)]">
                 <Minus className="mt-1 h-4 w-4 shrink-0" />
-                <span className="line-through decoration-[rgba(238,242,240,0.25)]">{row.other}</span>
+                <span className="line-through decoration-[var(--line-strong)]">{row.other}</span>
               </div>
               <div className="flex gap-3 px-6 pb-6 pt-3 md:px-8 md:py-6 text-[15px] text-[var(--text)]">
                 <Check className="mt-1 h-4 w-4 shrink-0 text-[var(--accent)] transition-transform duration-300 group-hover:scale-125" />

@@ -39,7 +39,7 @@ export default function PrivacyPage() {
         <section className="space-y-3">
           <h2 className="text-lg font-bold uppercase text-cortelo-text">4. Inquiries & Data Rights</h2>
           <p className="text-sm leading-relaxed">
-            To request data deletion or inspect personal records, email our privacy team directly at <a href="mailto:contact@cortelo.tech" className="text-cortelo-mint underline">contact@cortelo.tech</a>.
+            To request data deletion or inspect personal records, email us directly at <a href="mailto:hunzila@cortelo.tech" className="text-cortelo-mint underline">hunzila@cortelo.tech</a>.
           </p>
         </section>
       </div>

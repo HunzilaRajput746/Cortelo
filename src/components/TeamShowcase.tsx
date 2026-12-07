@@ -27,8 +27,8 @@ export function FounderCard({ member }: { member: TeamMember }) {
   const linkedin = realLink(member.linkedinUrl);
   return (
     <article className="founder-frame group h-full" onPointerMove={pointerGlow}>
-      <div className="founder-inner card-glow relative grid h-full overflow-hidden sm:grid-cols-[0.95fr_1fr]">
-        <div className="media relative aspect-[4/5] sm:aspect-auto sm:min-h-[460px] bg-[#05080a]">
+      <div className="founder-inner card-glow relative grid h-full overflow-hidden sm:grid-cols-[0.92fr_1fr]">
+        <div className="media relative aspect-[4/5] sm:aspect-auto sm:min-h-[430px] bg-[var(--surface2)]">
           <Image
             src={member.avatar}
             alt={`${member.name}, ${member.title}`}
@@ -37,8 +37,8 @@ export function FounderCard({ member }: { member: TeamMember }) {
             className="object-cover object-top transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
             priority
           />
-          <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(7,9,10,0.75)_0%,transparent_45%)] sm:bg-[linear-gradient(270deg,var(--surface)_0%,transparent_35%)]" />
-          <span className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full border border-[rgba(95,212,192,0.45)] bg-[rgba(7,9,10,0.6)] px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent)] backdrop-blur-md">
+          <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(7,9,10,0.55)_0%,transparent_45%)] sm:bg-[linear-gradient(270deg,var(--surface)_0%,transparent_35%)]" />
+          <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-[var(--card-hover-border)] bg-[var(--glass)] px-3 py-1 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--accent)] backdrop-blur-md">
             <span className="live-dot" /> {member.title}
           </span>
         </div>
@@ -147,8 +147,8 @@ export default function TeamShowcase() {
   return (
     <section id="team" aria-labelledby="team-h" className="relative isolate overflow-hidden py-16 md:py-22">
       {/* client slot: /assets/videos/cortelo/founders.mp4 */}
-      <VideoGround slot="founders" className="absolute inset-x-0 top-0 h-[70%] -z-20" opacity={0.25} />
-      <div className="absolute inset-x-0 top-0 h-[70%] -z-10 bg-[linear-gradient(180deg,var(--bg)_0%,rgba(7,9,10,0.6)_40%,var(--bg)_100%)]" />
+      <VideoGround slot="founders" className="absolute inset-x-0 top-0 h-[70%] -z-20" opacity={0.2} />
+      <div className="absolute inset-x-0 top-0 h-[70%] -z-10 bg-[linear-gradient(180deg,var(--bg)_0%,var(--overlay-mid)_40%,var(--bg)_100%)]" />
 
       <div className="wrap">
         <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
