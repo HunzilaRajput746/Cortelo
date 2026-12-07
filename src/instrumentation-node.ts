@@ -16,7 +16,8 @@ export async function checkSupabaseOnStartup() {
     await pingStore();
     console.log("[startup] Supabase connected.");
   } catch (err) {
-    console.error(`\n[startup] Can't reach Supabase: ${(err as Error).message}\nThe site will not start until Supabase answers.\n`);
-    process.exit(1);
+    console.warn(
+      `\n[startup] Warning: Can't reach Supabase (${(err as Error).message}). Starting site anyway; Supabase-backed forms will return 503 until Supabase is reachable.\n`,
+    );
   }
 }
