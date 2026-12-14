@@ -4,18 +4,26 @@ import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { FOUNDER_DATA } from "@/lib/agencyData";
 import { ContactCallCard } from "@/components/BookButton";
 import { SendBrief } from "@/components/ProjectDrawer";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import StructuredData from "@/components/StructuredData";
 
-export const metadata: Metadata = {
-  title: "Contact — Cortelo",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Contact Cortelo — Start an AI or Custom Software Project",
   description:
     "Contact Cortelo (hunzila@cortelo.tech) or founders Hunzila Nisar (Hunzila Rajput) and Mahreen Hashir to build custom AI systems, CRMs, or full-stack software.",
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+  keywords: ["Contact Cortelo", "hire AI development company", "custom CRM quote", "hunzila@cortelo.tech"],
+});
 
 export default function ContactPage() {
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Contact", path: "/contact" },
+  ]);
 
   return (
     <div className="relative z-10">
+      <StructuredData data={breadcrumb} />
       <section className="pt-36 pb-14">
         <div className="wrap" data-enter>
           <p className="eyebrow mb-5">Contact</p>

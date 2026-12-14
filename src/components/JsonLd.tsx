@@ -29,7 +29,19 @@ export default function JsonLd() {
           "Full-Stack Web and Mobile Development",
           "n8n Workflow Automation",
           "Private LLM Deployment",
+          "Custom Machine Learning & Deep Learning Solutions",
         ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Cortelo Software & AI Engineering Services",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom AI Agents & Autonomous Workflows", "url": "https://cortelo.tech/services/ai-agents" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom CRM & Agency Management Software", "url": "https://cortelo.tech/services/crm-architecture" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Machine Learning & Deep Learning Solutions", "url": "https://cortelo.tech/services/custom-models" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Self-Hosted n8n Workflow Automation", "url": "https://cortelo.tech/services/workflow-automation" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Full-Stack Web & Mobile Software Development", "url": "https://cortelo.tech/services/fullstack-platforms" } },
+          ],
+        },
         "sameAs": [
           FOUNDER_DATA.companyLinkedinUrl,
           FOUNDER_DATA.githubUrl,

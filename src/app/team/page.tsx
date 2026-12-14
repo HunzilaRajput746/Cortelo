@@ -4,22 +4,29 @@ import { AGENCY_TEAM_ROSTER, FOUNDER_DATA, FOUNDER_IDS } from "@/lib/agencyData"
 import { FounderCard, MemberCard } from "@/components/TeamShowcase";
 import BookButton from "@/components/BookButton";
 import VideoGround from "@/components/VideoGround";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import StructuredData from "@/components/StructuredData";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Team — Cortelo (Hunzila Nisar / Hunzila Rajput & Mahreen Hashir)",
   description:
     "Meet the founders and engineering team behind Cortelo, led by Hunzila Nisar (Hunzila Rajput, devhunzila) and Mahreen Hashir.",
-  alternates: { canonical: "/team" },
-};
+  path: "/team",
+  keywords: ["Cortelo team", "Hunzila Nisar", "Hunzila Rajput", "Mahreen Hashir", "devhunzila"],
+});
 
 export default function TeamPage() {
 
   const founders = AGENCY_TEAM_ROSTER.filter((m) => FOUNDER_IDS.includes(m.id));
   const team = AGENCY_TEAM_ROSTER.filter((m) => !FOUNDER_IDS.includes(m.id));
-
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Team", path: "/team" },
+  ]);
 
   return (
     <div className="relative z-10">
+      <StructuredData data={breadcrumb} />
       {/* Hero */}
       <section className="relative isolate overflow-hidden pt-28 pb-12">
         {/* client slot: /assets/videos/cortelo/founders.mp4 */}

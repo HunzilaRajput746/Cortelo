@@ -6,6 +6,8 @@ import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import { AGENCY_SERVICES } from "@/lib/agencyData";
 import { SERVICE_ICONS, SERVICE_SHORT, groupOf } from "@/lib/serviceMeta";
 import BookButton from "@/components/BookButton";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import StructuredData from "@/components/StructuredData";
 
 const STEPS = [
   { title: "Discovery call", body: "A 30-minute call with a founder to understand the problem, your data and the tools it must work with." },
@@ -22,11 +24,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const s = AGENCY_SERVICES.find((x) => x.id === slug);
   if (!s) return {};
-  return {
-    title: `${s.title} — Cortelo`,
-    description: `${s.tagline}. ${s.description.slice(0, 140)}`,
-    alternates: { canonical: `/services/${s.id}` },
-  };
+  const customExtra =
+    s.id === "custom-models"
+      ? ["custom machine learning solutions", "custom deep learning solutions", "custom ML model development"]
+      : [];
+  return buildPageMetadata({
+    title: `${s.title} — Custom Engineering & Deployment | Cortelo`,
+    description: `${s.tagline}. ${s.description.slice(0, 145)}`,
+    path: `/services/${s.id}`,
+    type: "article",
+    keywords: [s.title, s.tagline, ...s.techStack, ...customExtra, "Cortelo", "Cortelo software company"],
+  });
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -38,9 +46,25 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const group = groupOf(s.id);
   const related = AGENCY_SERVICES.filter((x) => group?.ids.includes(x.id) && x.id !== s.id).slice(0, 3);
   const scope = `Inquiry regarding: ${s.title}`;
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+    { name: s.title, path: `/services/${s.id}` },
+  ]);
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: s.title,
+    description: s.description,
+    serviceType: s.title,
+    url: `https://cortelo.tech/services/${s.id}`,
+    areaServed: "Worldwide",
+    provider: { "@id": "https://cortelo.tech/#organization" },
+  };
 
   return (
     <div className="relative z-10">
+      <StructuredData data={[breadcrumb, serviceSchema]} />
       {/* Hero */}
       <section className="pt-36 pb-20">
         <div className="wrap" data-enter>

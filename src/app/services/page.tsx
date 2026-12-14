@@ -3,17 +3,44 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ServiceGroups } from "@/components/ServicesGrid";
 import { AGENCY_SERVICES } from "@/lib/agencyData";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import StructuredData from "@/components/StructuredData";
 
-export const metadata = {
-  title: "Services — Cortelo",
+export const metadata = buildPageMetadata({
+  title: "Services — Custom AI Systems, Machine Learning & Software | Cortelo",
   description:
-    "AI voice agents, RAG assistants, private LLMs, MCP integrations, custom ML and deep learning models, face recognition, document AI, CRMs, web and mobile apps, automation and data dashboards.",
-  alternates: { canonical: "/services" },
-};
+    "AI voice agents, RAG assistants, private LLMs, MCP integrations, custom ML & deep learning models, CRMs, web and mobile apps, and n8n automation by Cortelo.",
+  path: "/services",
+  keywords: [
+    "Cortelo services",
+    "AI software development",
+    "custom machine learning solutions",
+    "custom deep learning solutions",
+    "custom CRM software",
+    "n8n workflow automation",
+  ],
+});
 
 export default function ServicesPage() {
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+  ]);
+  const catalogSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Cortelo Software & AI Engineering Services",
+    itemListElement: AGENCY_SERVICES.map((s, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: s.title,
+      url: `https://cortelo.tech/services/${s.id}`,
+    })),
+  };
+
   return (
     <div className="relative z-10">
+      <StructuredData data={[breadcrumb, catalogSchema]} />
       <section className="pt-28 pb-10">
         <div className="wrap" data-enter>
           <p className="eyebrow mb-5">Services</p>

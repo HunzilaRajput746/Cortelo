@@ -7,6 +7,8 @@ import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import { AGENCY_PROJECTS } from "@/lib/agencyData";
 import BookButton from "@/components/BookButton";
 import WorkCard from "@/components/WorkCard";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import StructuredData from "@/components/StructuredData";
 
 export function generateStaticParams() {
   return AGENCY_PROJECTS.map((p) => ({ id: p.id }));
@@ -16,11 +18,14 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const { id } = await params;
   const p = AGENCY_PROJECTS.find((x) => x.id === id);
   if (!p) return {};
-  return {
-    title: `${p.title} — Cortelo case study`,
+  return buildPageMetadata({
+    title: `${p.title} — Case Study | Cortelo`,
     description: p.description.slice(0, 160),
-    alternates: { canonical: `/work/${p.id}` },
-  };
+    path: `/work/${p.id}`,
+    image: p.previewImage || undefined,
+    type: "article",
+    keywords: [p.title, p.category, p.subtitle, "Cortelo case study"],
+  });
 }
 
 export default async function CaseStudyPage({ params }: { params: Promise<{ id: string }> }) {
@@ -30,9 +35,25 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ id: 
   const p = AGENCY_PROJECTS[index];
   const next = AGENCY_PROJECTS[(index + 1) % AGENCY_PROJECTS.length];
   const more = AGENCY_PROJECTS.filter((x) => x.id !== p.id && x.id !== next.id).slice(0, 2);
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Work", path: "/work" },
+    { name: p.title, path: `/work/${p.id}` },
+  ]);
+  const workSchema = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: p.title,
+    headline: p.subtitle,
+    description: p.description,
+    url: `https://cortelo.tech/work/${p.id}`,
+    image: p.previewImage ? `https://cortelo.tech${p.previewImage}` : undefined,
+    creator: { "@id": "https://cortelo.tech/#organization" },
+  };
 
   return (
     <div className="relative z-10">
+      <StructuredData data={[breadcrumb, workSchema]} />
       <section className="pt-36 pb-14">
         <div className="wrap" data-enter>
           <Link href="/work" className="link-draw mb-10 text-[14px] !text-[var(--text-muted)]">

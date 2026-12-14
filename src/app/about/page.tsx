@@ -6,13 +6,16 @@ import { AGENCY_PROJECTS, AGENCY_SERVICES, AGENCY_TEAM_ROSTER, FOUNDER_IDS } fro
 import { FounderCard } from "@/components/TeamShowcase";
 import BookButton from "@/components/BookButton";
 import VideoGround from "@/components/VideoGround";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import StructuredData from "@/components/StructuredData";
 
-export const metadata: Metadata = {
-  title: "About — Cortelo",
+export const metadata: Metadata = buildPageMetadata({
+  title: "About Cortelo — AI Software Company & Engineering Studio",
   description:
-    "Cortelo is an AI systems and software studio founded by Hunzila Nisar (Hunzila Rajput) and Mahreen Hashir. We build software clients own outright.",
-  alternates: { canonical: "/about" },
-};
+    "Cortelo is an AI systems and custom software company founded by Hunzila Nisar (Hunzila Rajput) and Mahreen Hashir. We build software clients own outright.",
+  path: "/about",
+  keywords: ["About Cortelo", "Cortelo software company", "Hunzila Nisar", "Mahreen Hashir"],
+});
 
 const VALUES = [
   {
@@ -35,6 +38,10 @@ const VALUES = [
 
 export default function AboutPage() {
   const founders = AGENCY_TEAM_ROSTER.filter((m) => FOUNDER_IDS.includes(m.id));
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "About", path: "/about" },
+  ]);
   const facts = [
     [String(AGENCY_SERVICES.length), "Services under one roof"],
     [String(AGENCY_PROJECTS.length), "Production systems shipped"],
@@ -44,6 +51,7 @@ export default function AboutPage() {
 
   return (
     <div className="relative z-10">
+      <StructuredData data={breadcrumb} />
       <section className="relative isolate overflow-hidden pt-28 pb-14">
         <VideoGround slot="statement" className="absolute inset-0 -z-20" opacity={0.22} lazy={false} />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,var(--overlay-mid)_0%,var(--bg)_100%)]" />

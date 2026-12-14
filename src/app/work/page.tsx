@@ -3,18 +3,27 @@ import type { Metadata } from "next";
 import { AGENCY_PROJECTS } from "@/lib/agencyData";
 import WorkCard from "@/components/WorkCard";
 import BookButton from "@/components/BookButton";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import StructuredData from "@/components/StructuredData";
 
-export const metadata: Metadata = {
-  title: "Work — Cortelo",
-  description: "Case studies: CRMs, AI lead scoring, self-hosted automation, IoT safety systems, restaurant SaaS and medical AI built by Cortelo.",
-  alternates: { canonical: "/work" },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Case Studies & Production Work — CRMs, AI & Automation | Cortelo",
+  description:
+    "Production case studies by Cortelo: enterprise CRMs, AI lead scoring, self-hosted n8n automation, IoT safety systems, restaurant SaaS and medical AI.",
+  path: "/work",
+  keywords: ["Cortelo case studies", "production CRM systems", "n8n automation systems", "AI engineering portfolio"],
+});
 
 export default function WorkPage() {
   const [first, ...rest] = AGENCY_PROJECTS;
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Work", path: "/work" },
+  ]);
 
   return (
     <div className="relative z-10">
+      <StructuredData data={breadcrumb} />
       <section className="pt-28 pb-10">
         <div className="wrap" data-enter>
           <p className="eyebrow mb-5">Work</p>

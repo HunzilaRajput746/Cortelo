@@ -3,12 +3,16 @@ import type { Metadata } from "next";
 import { Activity, FileCode, Shield, Terminal } from "lucide-react";
 import BookButton from "@/components/BookButton";
 import ProcessSteps from "@/components/ProcessSteps";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import StructuredData from "@/components/StructuredData";
 
-export const metadata: Metadata = {
-  title: "Process — Cortelo",
-  description: "How a Cortelo project runs: discovery, build, integration and handover, with fixed scope and weekly demos.",
-  alternates: { canonical: "/process" },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Engineering Process — 6-Week Production Delivery | Cortelo",
+  description:
+    "How a Cortelo project runs: Week 1 discovery, build in the open, CRM & AI integration, and 100% code handover with fixed scope.",
+  path: "/process",
+  keywords: ["software delivery process", "AI development process", "Cortelo process"],
+});
 
 const stages = [
   {
@@ -57,8 +61,14 @@ const PRINCIPLES = [
 ];
 
 export default function ProcessPage() {
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Process", path: "/process" },
+  ]);
+
   return (
     <div className="relative z-10">
+      <StructuredData data={breadcrumb} />
       <section className="pt-28 pb-8">
         <div className="wrap" data-enter>
           <p className="eyebrow mb-5">Process</p>

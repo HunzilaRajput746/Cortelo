@@ -6,6 +6,8 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import { AGENCY_TEAM_ROSTER, FOUNDER_DATA, FOUNDER_IDS } from "@/lib/agencyData";
 import BookButton from "@/components/BookButton";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import StructuredData from "@/components/StructuredData";
 
 const realLink = (url?: string) => (url && !/^https?:\/\/(www\.)?linkedin\.com\/?$/.test(url) ? url : undefined);
 
@@ -38,17 +40,23 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const m = AGENCY_TEAM_ROSTER.find((x) => x.id === id);
   if (!m) return {};
   if (m.id === "hunzila-nisar") {
-    return {
+    return buildPageMetadata({
       title: `${m.name} (${FOUNDER_DATA.alias}), ${m.role} — Cortelo`,
       description: `${m.name} (${FOUNDER_DATA.alias} / devhunzila) — ${m.role} at Cortelo. ${m.bio}`,
-      alternates: { canonical: `/team/${m.id}` },
-    };
+      path: `/team/${m.id}`,
+      image: m.avatar || undefined,
+      type: "article",
+      keywords: [m.name, FOUNDER_DATA.alias, "devhunzila", "Cortelo founder", m.role],
+    });
   }
-  return {
+  return buildPageMetadata({
     title: `${m.name}, ${m.role} — Cortelo`,
     description: m.bio,
-    alternates: { canonical: `/team/${m.id}` },
-  };
+    path: `/team/${m.id}`,
+    image: m.avatar || undefined,
+    type: "article",
+    keywords: [m.name, m.role, "Cortelo team"],
+  });
 }
 
 export default async function MemberPage({ params }: { params: Promise<{ id: string }> }) {
@@ -60,9 +68,25 @@ export default async function MemberPage({ params }: { params: Promise<{ id: str
   const story = STORY[m.id];
   const linkedin = realLink(m.linkedinUrl);
   const others = AGENCY_TEAM_ROSTER.filter((x) => x.id !== m.id).slice(0, 4);
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Team", path: "/team" },
+    { name: m.name, path: `/team/${m.id}` },
+  ]);
+  const personSchema = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: m.name,
+    jobTitle: m.role,
+    description: m.bio,
+    url: `https://cortelo.tech/team/${m.id}`,
+    image: m.avatar ? `https://cortelo.tech${m.avatar}` : undefined,
+    worksFor: { "@id": "https://cortelo.tech/#organization" },
+  };
 
   return (
     <div className="relative z-10">
+      <StructuredData data={[breadcrumb, personSchema]} />
       <section className="pt-36 pb-20">
         <div className="wrap">
           <Link href="/team" className="link-draw mb-10 text-[14px] !text-[var(--text-muted)]">
