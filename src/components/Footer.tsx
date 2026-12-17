@@ -32,6 +32,7 @@ const COLUMNS = [
 
 const SOCIAL = [
   { label: "Free AI Tools", href: "https://tools.cortelo.tech" },
+  { label: "Free calculators", href: "https://tools.cortelo.tech/calculators/" },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/cortelo" },
   { label: "GitHub", href: FOUNDER_DATA.githubUrl },
   { label: "Founder", href: FOUNDER_DATA.linkedinUrl },

@@ -75,6 +75,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className={`scroll-smooth ${geist.variable} ${geistMono.variable}`}>
       <head>
+        <meta name="google-adsense-account" content="ca-pub-7962594634891017" />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{if(localStorage.getItem('cortelo-theme')==='dark'){document.documentElement.classList.add('dark');}}catch(e){}})();`,

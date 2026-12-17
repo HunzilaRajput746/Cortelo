@@ -28,7 +28,17 @@ const nextConfig = {
       permanent: true,
     }));
 
-    return [...hosts, ...services];
+    // canonical privacy policy lives at /legal/privacy
+    const privacy = [
+      "/privacy",
+      "/privacy-policy",
+    ].map((source) => ({
+      source,
+      destination: "/legal/privacy",
+      statusCode: 301,
+    }));
+
+    return [...hosts, ...services, ...privacy];
   },
 };
 
