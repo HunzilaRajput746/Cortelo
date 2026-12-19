@@ -38,7 +38,36 @@ const nextConfig = {
       statusCode: 301,
     }));
 
-    return [...hosts, ...services, ...privacy];
+    // legacy blog/tools/solostack URLs pass equity to tools.cortelo.tech
+    const legacyTools = [
+      {
+        source: "/blog/how-to-calculate-freelance-hourly-rate",
+        destination: "https://tools.cortelo.tech/calculators/freelance-rate-calculator/",
+        statusCode: 301,
+      },
+      {
+        source: "/tools/freelancer-hourly-rate-calculator",
+        destination: "https://tools.cortelo.tech/calculators/freelance-rate-calculator/",
+        statusCode: 301,
+      },
+      {
+        source: "/tools/freelance-deposit-calculator",
+        destination: "https://tools.cortelo.tech/calculators/",
+        statusCode: 301,
+      },
+      {
+        source: "/tools/proposal-generator",
+        destination: "https://tools.cortelo.tech/workflows/write-proposals-faster-with-ai/",
+        statusCode: 301,
+      },
+      {
+        source: "/solostack-ai",
+        destination: "https://tools.cortelo.tech/",
+        statusCode: 301,
+      },
+    ];
+
+    return [...hosts, ...services, ...privacy, ...legacyTools];
   },
 };
 

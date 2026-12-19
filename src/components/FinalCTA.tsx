@@ -33,6 +33,12 @@ export default function FinalCTA() {
                 {FOUNDER_DATA.agencyEmail}
               </a>
             </div>
+            <p className="mt-6 text-[13px] text-[var(--text-faint)]">
+              More free tools: invoice generator, meeting cost and AI tool ROI calculators —{" "}
+              <a href="https://tools.cortelo.tech/calculators/" className="underline hover:text-[var(--text)]">
+                tools.cortelo.tech/calculators
+              </a>
+            </p>
           </div>
         </div>
       </div>
