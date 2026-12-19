@@ -50,6 +50,11 @@ const nextConfig = {
         destination: "https://tools.cortelo.tech/calculators/freelance-rate-calculator/",
         statusCode: 301,
       },
+      {
+        source: "/tools/freelance-deposit-calculator",
+        destination: "https://tools.cortelo.tech/calculators/",
+        statusCode: 301,
+      },
     ];
 
     return [...hosts, ...services, ...privacy, ...legacyTools];
