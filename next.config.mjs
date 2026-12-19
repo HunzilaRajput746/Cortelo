@@ -60,6 +60,11 @@ const nextConfig = {
         destination: "https://tools.cortelo.tech/workflows/write-proposals-faster-with-ai/",
         statusCode: 301,
       },
+      {
+        source: "/solostack-ai",
+        destination: "https://tools.cortelo.tech/",
+        statusCode: 301,
+      },
     ];
 
     return [...hosts, ...services, ...privacy, ...legacyTools];
