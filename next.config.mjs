@@ -55,6 +55,11 @@ const nextConfig = {
         destination: "https://tools.cortelo.tech/calculators/",
         statusCode: 301,
       },
+      {
+        source: "/tools/proposal-generator",
+        destination: "https://tools.cortelo.tech/workflows/write-proposals-faster-with-ai/",
+        statusCode: 301,
+      },
     ];
 
     return [...hosts, ...services, ...privacy, ...legacyTools];
