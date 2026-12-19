@@ -38,7 +38,16 @@ const nextConfig = {
       statusCode: 301,
     }));
 
-    return [...hosts, ...services, ...privacy];
+    // legacy blog/tools/solostack URLs pass equity to tools.cortelo.tech
+    const legacyTools = [
+      {
+        source: "/blog/how-to-calculate-freelance-hourly-rate",
+        destination: "https://tools.cortelo.tech/calculators/freelance-rate-calculator/",
+        statusCode: 301,
+      },
+    ];
+
+    return [...hosts, ...services, ...privacy, ...legacyTools];
   },
 };
 
